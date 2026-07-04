@@ -1,0 +1,91 @@
+<section class="px-6 py-8 border-2 border-gray-900">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="relative mb-8">
+      <input
+        type="text"
+        [(ngModel)]="textoBusqueda"
+        placeholder="Buscar producto..."
+        class="w-full rounded-full border-2 border-gray-900 px-12 py-2 outline-none text-gray-800"
+      />
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-10 mb-10">
+      <button
+        (click)="seleccionarCategoria(null)"
+        class="flex flex-col items-center gap-2 group"
+      >
+        <div
+          class="w-12 h-12 rounded-lg border-2 border-gray-900 bg-white group-hover:bg-blue-100 transition"
+          [class.bg-blue-700]="categoriaSeleccionada === null"
+        ></div>
+        <span class="font-semibold text-gray-900">Todas</span>
+      </button>
+
+      @for (categoria of categorias; track categoria.idCategoria) {
+        <button
+          (click)="seleccionarCategoria(categoria.idCategoria)"
+          class="flex flex-col items-center gap-2 group"
+        >
+          <div
+            class="w-12 h-12 rounded-lg border-2 border-gray-900 bg-white group-hover:bg-blue-100 transition"
+            [class.bg-blue-700]="categoriaSeleccionada === categoria.idCategoria"
+          ></div>
+
+          <span class="font-semibold text-gray-900">
+            {{ categoria.nombre }}
+          </span>
+        </button>
+      }
+    </div>
+
+  </div>
+</section>
+
+<section class="min-h-screen bg-gray-100 px-6 py-10">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+    @for (product of productosFiltrados; track product.idProducto) {
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
+
+        <img
+          [src]="product.imagen"
+          [alt]="product.nombre"
+          class="w-full h-56 object-contain bg-gray-50 p-4"
+        />
+
+        <div class="p-5">
+          <span class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+            {{ product.idCategoriaNavigation.nombre }}
+          </span>
+
+          <h2 class="text-xl font-bold text-gray-800 mb-2">
+            {{ product.nombre }}
+          </h2>
+
+          <p class="text-gray-600 text-sm mb-4">
+            {{ product.descripcion }}
+          </p>
+
+          <div class="flex items-center justify-between">
+            <span class="text-2xl font-bold text-blue-700">
+              ${{ product.precio }}
+            </span>
+
+            <button class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition">
+              Comprar articulo
+            </button>
+          </div>
+        </div>
+
+      </div>
+    }
+
+    @if (productosFiltrados.length === 0) {
+      <p class="col-span-full text-center text-gray-500 text-xl">
+        No se encontraron productos.
+      </p>
+    }
+
+  </div>
+</section>
